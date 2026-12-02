@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import portraitImg from "../../public/gu.jpeg";
 import { PROJECTS, SITE_CONTENT, type Lang } from "@/data/projects";
 
 export default function HomePage() {
@@ -65,7 +66,7 @@ export default function HomePage() {
           <div className="relative flex min-h-[420px] flex-col justify-end bg-black text-white lg:col-span-6 lg:min-h-[640px]">
             {/* Substitua /public/ pela sua foto em preto e branco */}
             <Image
-              src="/gu.jpeg"
+              src={portraitImg}
               alt="Gustavo Antonio"
               fill
               priority

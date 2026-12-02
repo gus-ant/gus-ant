@@ -34,8 +34,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
       - name: Build static export
         run: npm run build
+
+      - name: Verify static export output
+        run: |
+          test -f out/index.html
+          test -f out/work/sei-agent-orchestration.html
+          test -f out/work/smartflow-iris.html
+          test -f out/work/bertimbau-sensacionalismo.html
+          test -f out/work/ciia-bot-ops.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
